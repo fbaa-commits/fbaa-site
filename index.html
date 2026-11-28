@@ -2,100 +2,100 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FBAA — Favaro Barella Arquitetos Associados</title>
-<meta name="description" content="Favaro Barella Arquitetos Associados. Arquitetura, interiores e urbanismo. Caxias do Sul, RS.">
-<style>
-@font-face {
-  font-family: 'FuturaPT';
-  src: url('./fonts/futura-pt_light-webfont.woff2') format('woff2'),
-       url('./fonts/futura-pt_light-webfont.woff') format('woff');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Favaro Barella Arquitetos Associados</title>
+<meta name="description" content="Favaro Barella Arquitetos Associados, escritório de arquitetura e urbanismo em Caxias do Sul, RS.">
+<link rel="preload" href="fonts/futura-pt_light-webfont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/grewe-g0833-2560.webp" as="image" type="image/webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Favaro Barella Arquitetos Associados">
+<meta property="og:title" content="Favaro Barella Arquitetos Associados">
+<meta property="og:description" content="Favaro Barella Arquitetos Associados, escritório de arquitetura e urbanismo em Caxias do Sul, RS.">
+<meta property="og:image" content="assets/grewe-g0833-og.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Casa Grewe, Bento Gonçalves, RS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Favaro Barella Arquitetos Associados">
+<meta name="twitter:description" content="Favaro Barella Arquitetos Associados, escritório de arquitetura e urbanismo em Caxias do Sul, RS.">
+<meta name="twitter:image" content="assets/grewe-g0833-og.jpg">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  "name": "Favaro Barella Arquitetos Associados",
+  "alternateName": "FBAA",
+  "legalName": "FAVARO BARELLA ARQUITETURA E CONSTRUÇÃO LTDA",
+  "taxID": "19.280.836/0001-15",
+  "url": "https://www.fbaa.com.br",
+  "email": "contato@fbaa.com.br",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Avenida Itália, 325, Sala 201, São Pelegrino",
+    "addressLocality": "Caxias do Sul",
+    "addressRegion": "RS",
+    "postalCode": "95010-040",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://www.instagram.com/favarobarella.arq/",
+    "https://br.linkedin.com/company/favaro-barella-arquitetos-associados"
+  ]
 }
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { height: 100%; background: #0c0c0c; overflow: hidden; }
-.hero { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
-.hero-img {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: center 30%;
-  filter: brightness(0.7);
-  animation: slowzoom 20s ease-out forwards;
-}
-@keyframes slowzoom { from { transform: scale(1.05); } to { transform: scale(1.00); } }
-.overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom,
-    rgba(12,12,12,0.5) 0%,
-    rgba(12,12,12,0.0) 22%,
-    rgba(12,12,12,0.0) 55%,
-    rgba(12,12,12,0.8) 100%);
-}
-header {
-  position: absolute; top: 0; left: 0; right: 0;
-  padding: 3.5rem 4rem;
-  opacity: 0;
-  animation: fadein 1.4s ease 0.3s forwards;
-}
-.logo { display: block; width: auto; height: clamp(90px, 12vw, 155px); }
-.bottom-bar {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  padding: 2.5rem 4rem 3rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  opacity: 0;
-  animation: fadein 1.4s ease 1s forwards;
-}
-.under-construction { display: flex; align-items: center; gap: 1rem; }
-.uc-line { display: block; width: 28px; height: 1px; background: rgba(245,244,240,0.6); flex-shrink: 0; }
-.uc-label {
-  font-family: 'FuturaPT', 'Futura', 'Century Gothic', sans-serif;
-  font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase;
-  color: #f5f4f0; font-weight: 300;
-  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
-  white-space: nowrap;
-}
-.contact-link {
-  font-family: 'FuturaPT', 'Futura', 'Century Gothic', sans-serif;
-  display: inline-block; font-size: 0.62rem; letter-spacing: 0.28em;
-  text-transform: uppercase; color: #f5f4f0; text-decoration: none;
-  font-weight: 300; border: 1px solid rgba(245,244,240,0.55);
-  padding: 0.8rem 1.6rem; text-shadow: 0 1px 6px rgba(0,0,0,0.7);
-  transition: all 0.4s; backdrop-filter: blur(4px);
-  background: rgba(0,0,0,0.2); white-space: nowrap;
-}
-.contact-link:hover { color: #fff; border-color: rgba(245,244,240,0.9); background: rgba(0,0,0,0.35); }
-@media (max-width: 640px) {
-  .hero-img { object-position: 60% 30%; }
-  header { padding: 2.8rem 2.4rem; }
-  .logo { height: 88px; }
-  .bottom-bar {
-    padding: 1.8rem 2.4rem 3rem;
-    flex-direction: column; align-items: flex-start; gap: 1.4rem;
-  }
-  .uc-label { font-size: 0.58rem; letter-spacing: 0.3em; }
-  .contact-link { font-size: 0.58rem; letter-spacing: 0.22em; padding: 0.9rem 1.4rem; width: 100%; text-align: center; }
-}
-@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-</style>
+</script>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<section class="hero">
-  <img class="hero-img" src="./images/hero.jpg" alt="FBAA — Favaro Barella Arquitetos Associados">
-  <div class="overlay"></div>
-  <header>
-    <img class="logo" src="./images/logo.png" alt="Favaro Barella Arquitetos Associados">
-  </header>
-  <div class="bottom-bar">
-    <div class="under-construction">
-      <span class="uc-line"></span>
-      <span class="uc-label">Site em construção</span>
+<body class="variant-a opt-a1">
+  <h1 class="sr-only">Favaro Barella Arquitetos Associados</h1>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg-inner">
+    <picture class="bg-poster">
+      <source media="(max-width: 760px)" type="image/webp" srcset="assets/grewe-g0833-mobile.webp">
+      <source media="(max-width: 760px)" type="image/jpeg" srcset="assets/grewe-g0833-mobile.jpg">
+      <source type="image/webp" srcset="assets/grewe-g0833-1280.webp 1280w, assets/grewe-g0833-1920.webp 1920w, assets/grewe-g0833-2560.webp 2560w" sizes="100vw">
+      <img
+        src="assets/grewe-g0833-2560.jpg"
+        srcset="assets/grewe-g0833-1280.jpg 1280w, assets/grewe-g0833-1920.jpg 1920w, assets/grewe-g0833-2560.jpg 2560w"
+        sizes="100vw"
+        alt=""
+        width="2560"
+        height="1440"
+        decoding="async">
+    </picture>
+      <video class="bg-video" autoplay muted loop playsinline preload="auto" poster="assets/grewe-g0833-1920.jpg">
+        <source src="assets/capa-loop-v5.mp4" type="video/mp4">
+        <source src="assets/capa-loop-v5.webm" type="video/webm">
+      </video>
     </div>
-    <a class="contact-link" href="mailto:contato@fbaa.com.br">contato@fbaa.com.br</a>
   </div>
-</section>
+
+  <div class="chrome">
+    <a class="logo" href="./" aria-label="Favaro Barella Arquitetos Associados">
+      <img src="assets/logo-branco-cinza.png" alt="Favaro Barella Arquitetos Associados" width="884" height="690">
+    </a>
+
+    <div class="contact">
+      <address>
+        Avenida Itália, 325, Sala 201<br>
+        São Pelegrino — CEP 95010-040<br>
+        Caxias do Sul, RS — Brasil
+      </address>
+      <a class="email" href="mailto:contato@fbaa.com.br">contato@fbaa.com.br</a>
+      <p class="socials">
+        <a href="https://www.instagram.com/favarobarella.arq/" rel="noopener noreferrer" target="_blank">Instagram</a>
+        <a href="https://br.linkedin.com/company/favaro-barella-arquitetos-associados" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="capa.js"></script>
 </body>
 </html>

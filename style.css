@@ -1,0 +1,290 @@
+/* FBAA — página de capa (prévia, não publicada)
+   Variante A: logo no alto à esquerda, contato embaixo à esquerda.
+   Tons do logo oficial: FAVARO/BARELLA #ffffff, ARQUITETOS/ASSOCIADOS #c8c8c8.
+   Peso Light, sem engrossar. Opções a1, a2, a3. */
+
+@font-face {
+  font-family: 'FuturaPT';
+  src: url('fonts/futura-pt_light-webfont.woff2') format('woff2'),
+       url('fonts/futura-pt_light-webfont.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FuturaPT';
+  src: url('fonts/futura-pt_book-webfont.woff2') format('woff2'),
+       url('fonts/futura-pt_book-webfont.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FuturaPT';
+  src: url('fonts/futura-pt_medium-webfont.woff2') format('woff2'),
+       url('fonts/futura-pt_medium-webfont.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  --font: 'FuturaPT', 'Futura PT', 'Futura PT Web', 'Century Gothic', Arial, sans-serif;
+  --g: clamp(22px, 3.4vw, 56px);
+  --logo-white: #ffffff;
+  --logo-grey: #c8c8c8; /* tom oficial das linhas 3–4 (logo-oficial-escuro) */
+  --mute: rgba(255, 255, 255, 0.88);
+  font-family: var(--font);
+  font-weight: 300;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+a:visited { color: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- palco: pôster + vídeo (quando capa-loop.mp4 existir) ---- */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+.bg-inner {
+  position: absolute;
+  inset: 0;
+}
+.bg-poster,
+.bg-poster img,
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+.bg-poster { z-index: 0; }
+.bg-video {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+.bg-video.is-ready { opacity: 1; }
+.bg-video.is-absent,
+html.is-still .bg-video { display: none; }
+
+/* recorte vertical da varanda (a1 e a3), alinhado ao still mobile */
+@media (max-width: 760px) {
+  .opt-a1 .bg-poster img,
+  .opt-a1 .bg-video,
+  .opt-a3 .bg-poster img,
+  .opt-a3 .bg-video {
+    object-position: 26.9% 50%;
+  }
+}
+
+/* A2: recorte mais alto, para o logo assentar no céu */
+.opt-a2 .bg-poster img,
+.opt-a2 .bg-video {
+  object-fit: cover;
+  object-position: 75% 0%;
+  transform: scale(1.45);
+  transform-origin: 75% 0%;
+}
+@media (max-width: 760px) {
+  .opt-a2 .bg-poster img,
+  .opt-a2 .bg-video {
+    object-position: 51.2% 50%;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video { display: none; }
+}
+
+/* Véus: base inferior (contato) + canto do logo, por opção */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* A1: vinheta no canto, sobre a pérgola, bastante presente para o cinza #c8c8c8 */
+.opt-a1 .bg::after {
+  background:
+    radial-gradient(
+      ellipse 58% 62% at 0% 0%,
+      rgba(0, 0, 0, 0.66) 0%,
+      rgba(0, 0, 0, 0.36) 34%,
+      rgba(0, 0, 0, 0.10) 58%,
+      rgba(0, 0, 0, 0) 76%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.46) 0%,
+      rgba(0, 0, 0, 0.26) 18%,
+      rgba(0, 0, 0, 0.08) 32%,
+      rgba(0, 0, 0, 0) 48%
+    );
+}
+
+/* A2: véu mais localizado no céu, para o cinza oficial ler no azul claro */
+.opt-a2 .bg::after {
+  background:
+    radial-gradient(
+      ellipse 50% 46% at 6% 8%,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.30) 38%,
+      rgba(0, 0, 0, 0) 70%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.46) 0%,
+      rgba(0, 0, 0, 0.26) 18%,
+      rgba(0, 0, 0, 0.08) 32%,
+      rgba(0, 0, 0, 0) 48%
+    );
+}
+
+/* A3: oval mais apertado atrás do logo (a foto respira mais) + logo um pouco maior */
+.opt-a3 .bg::after {
+  background:
+    radial-gradient(
+      ellipse 40% 44% at 5% 7%,
+      rgba(0, 0, 0, 0.70) 0%,
+      rgba(0, 0, 0, 0.34) 36%,
+      rgba(0, 0, 0, 0) 68%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.46) 0%,
+      rgba(0, 0, 0, 0.26) 18%,
+      rgba(0, 0, 0, 0.08) 32%,
+      rgba(0, 0, 0, 0) 48%
+    );
+}
+
+/* ---- chrome ---- */
+.chrome {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding:
+    max(36px, var(--g), env(safe-area-inset-top))
+    max(var(--g), env(safe-area-inset-right))
+    max(var(--g), env(safe-area-inset-bottom))
+    max(var(--g), env(safe-area-inset-left));
+  pointer-events: none;
+}
+.chrome a,
+.chrome address { pointer-events: auto; }
+
+/* Logo oficial (arquivo do lockup, linhas 1–2 brancas, 3–4 #c8c8c8).
+   A margem negativa compensa o recuo de 40 px do PNG. */
+.logo {
+  display: block;
+  --logo-h: clamp(96px, 10vw, 128px);
+}
+.opt-a3 .logo { --logo-h: clamp(112px, 11.5vw, 148px); }
+.logo img {
+  display: block;
+  height: var(--logo-h);
+  width: auto;
+  max-width: none;
+  margin: calc(var(--logo-h) * -40 / 690) 0 0 calc(var(--logo-h) * -40 / 690);
+  filter: drop-shadow(0 1px 12px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 760px) {
+  .opt-a1 .logo,
+  .opt-a2 .logo { --logo-h: 100px; }
+  .opt-a3 .logo { --logo-h: 116px; }
+}
+
+/* ---- contato ---- */
+.contact {
+  max-width: 24rem;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+.contact address {
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(12.5px, 0.55vw + 10.5px, 14.5px);
+  line-height: 1.55;
+  letter-spacing: 0.045em;
+}
+.contact .email {
+  display: inline-block;
+  margin-top: 0.8em;
+  font-weight: 400;
+  font-size: clamp(12.5px, 0.55vw + 10.5px, 14.5px);
+  line-height: 1.55;
+  letter-spacing: 0.045em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  margin-top: 1.05em;
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.socials a {
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.12em;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+.contact .email:hover,
+.socials a:hover {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .contact { max-width: 20rem; }
+  .contact address,
+  .contact .email { font-size: 13px; }
+  .socials { font-size: 10.5px; }
+}
