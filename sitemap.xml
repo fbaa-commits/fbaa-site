@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.fbaa.com.br/</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
+  <url><loc>https://www.fbaa.com.br/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/escritorio/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/casa-container/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/casa-g/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/condominio-c/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/cuneo/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/edificio-ernesto/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/edificio-jose-de-carli/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/moinho-boca-da-serra/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/obras/piazza-conselve/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/textos/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/pessoas/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/publicacoes/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.fbaa.com.br/contato/</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>
