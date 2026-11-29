@@ -1,1 +1,9 @@
-# 29/11/2026 (site completo PT): /escritorio agora é uma página do site; os redirecionamentos para a capa saem.
+# 29/11/2026: /escritorio é uma página do site (sem redirecionamento para a capa).
+# Correção 1 (29/11/2026): Publicações e Pessoas saem; a casa passa a /obras/casa-grewe-vendruscolo/.
+/publicacoes                /textos/                          301
+/publicacoes/               /textos/                          301
+/pessoas                    /escritorio/                       301
+/pessoas/                   /escritorio/                       301
+/obras/casa-g               /obras/casa-grewe-vendruscolo/    301
+/obras/casa-g/              /obras/casa-grewe-vendruscolo/    301
+/obras/casa-g/*             /obras/casa-grewe-vendruscolo/:splat    301
