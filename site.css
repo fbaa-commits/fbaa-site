@@ -1,0 +1,81 @@
+/* FBAA — páginas internas (site completo PT). Linguagem gráfica FBAA:
+   Futura PT Web, Light no corpo; preto, cinzas e branco; logo de quatro linhas #2b2b2b / #c8c8c8. */
+@font-face { font-family:'FuturaPT'; src:url('/fonts/futura-pt_light-webfont.woff2') format('woff2'), url('/fonts/futura-pt_light-webfont.woff') format('woff'); font-weight:300; font-display:swap; }
+@font-face { font-family:'FuturaPT'; src:url('/fonts/futura-pt_book-webfont.woff2') format('woff2'), url('/fonts/futura-pt_book-webfont.woff') format('woff'); font-weight:400; font-display:swap; }
+@font-face { font-family:'FuturaPT'; src:url('/fonts/futura-pt_medium-webfont.woff2') format('woff2'), url('/fonts/futura-pt_medium-webfont.woff') format('woff'); font-weight:500; font-display:swap; }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:clamp(20px,3.4vw,56px);--txt:#1a1a1a;--mid:#555;--light:#9e9e9e;--line:#e6e6e6;
+  --font:'FuturaPT','Futura PT','Futura PT Web','Century Gothic',Arial,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-weight:300;color:var(--txt);background:#fff;font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;padding:0 var(--g)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* topo */
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:max(32px,var(--g)) var(--g) clamp(40px,6vw,88px)}
+.marca{display:flex;flex-direction:column;font-weight:300;font-size:15px;line-height:1.2;letter-spacing:.06em}
+.marca .l1{color:#2b2b2b}.marca .l2{color:#c8c8c8}
+.menu ul{list-style:none;display:flex;gap:6px 26px;flex-wrap:wrap;justify-content:flex-end;font-weight:400;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.menu a{color:#808080;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .2s,border-color .2s}
+.menu a:hover,.menu a[aria-current="page"]{color:#000;border-bottom-color:#000}
+@media (max-width:760px){
+  .menu ul{flex-direction:column;align-items:flex-end;gap:7px;font-size:11.5px}
+}
+
+/* índice de obras */
+.indice{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(36px,4vw,64px) clamp(20px,2.6vw,40px)}
+.indice a{display:block}
+.indice .th{display:block;aspect-ratio:16/10;overflow:hidden;background:#f2f2f0}
+.indice .th img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.indice a:hover .th img{opacity:.86}
+.indice .nm{display:block;margin-top:14px;font-weight:400;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#000}
+.indice .dd{display:block;font-size:14.5px;color:var(--mid);line-height:1.45}
+.indice .st{color:var(--light)}
+@media (min-width:1500px){.indice{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.indice{grid-template-columns:1fr}}
+
+/* página de obra */
+.capa-obra img{width:100%;max-height:86vh;object-fit:cover}
+.obra-txt{max-width:1100px;margin:clamp(28px,4vw,56px) 0 clamp(40px,6vw,88px)}
+.obra-txt h1{font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:.02em;line-height:1.2;color:#000}
+.obra-txt .sub{color:var(--mid);margin-top:4px}
+.col{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,620px);gap:clamp(24px,5vw,80px);margin-top:clamp(24px,3vw,40px)}
+@media (max-width:820px){.col{grid-template-columns:1fr}}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14.5px;line-height:1.45;align-content:start}
+.ficha dt{color:var(--light);letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;padding-top:3px}
+.ficha dd{color:var(--txt)}
+.texto p+p{margin-top:.8em}
+.galeria{display:flex;flex-direction:column;gap:clamp(20px,3vw,44px)}
+.galeria .img img{margin:0 auto}
+.galeria .hor img{width:100%}
+.galeria .vert img,.galeria .quad img{max-height:92vh;width:auto}
+.seguinte{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:clamp(48px,6vw,96px) 0 0;padding-top:20px;border-top:1px solid var(--line);font-weight:400;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#808080}
+.seguinte a:hover{color:#000}
+
+/* páginas de texto */
+.pagina-texto{max-width:680px}
+.pagina-texto h1{font-weight:500;font-size:clamp(22px,2.2vw,28px);line-height:1.2;color:#000;margin-bottom:clamp(24px,3vw,40px)}
+.pagina-texto h2{font-weight:500;font-size:17px;color:#000;margin:2.2em 0 .5em}
+.pagina-texto p{margin-bottom:.8em}
+.pagina-texto .abre{font-size:19px;line-height:1.55}
+.pagina-texto .leva{color:var(--mid);font-size:15px}
+.pagina-texto a{border-bottom:1px solid #c8c8c8}
+.pagina-texto a:hover{border-bottom-color:#000}
+.pessoa+.pessoa{margin-top:1.4em}
+.pessoa .cargo{color:var(--mid);font-size:15px;margin-bottom:.4em}
+.pessoa h2{margin-top:0}
+.lista{list-style:none}
+.lista li{padding:14px 0;border-top:1px solid var(--line)}
+.lista li:last-child{border-bottom:1px solid var(--line)}
+.lista .t{display:block}
+.lista .m{display:block;color:var(--mid);font-size:14.5px}
+.contato .ficha{font-size:16px;gap:10px 24px;margin-top:1.6em}
+
+/* rodapé */
+.rodape{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:clamp(48px,6vw,96px) var(--g) max(28px,var(--g));font-size:12px;letter-spacing:.04em;color:#b3b3b3}
+.rodape a:hover{color:#000}
